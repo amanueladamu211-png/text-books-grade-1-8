@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Get Textbooks Grade 1‑8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 30px;
+    }
+    h1 {
+      color: #007b5e;
+    }
+    button, select {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 6px;
+      border: 1px solid #007b5e;
+      background: #007b5e;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover:not([disabled]), select:hover {
+      background: #005f46;
+    }
+    button[disabled] {
+      background: #999;
+      cursor: not-allowed;
+    }
+    .subject-links {
+      margin-top: 20px;
+    }
+    .subject-links a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      background: #007b5e;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .subject-links a:hover {
+      background: #005f46;
+    }
+    .ads-section {
+      margin-top: 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .ads-section img {
+      width: 180px;
+      margin: 10px;
+      border-radius: 5px;
+      transition: transform 0.3s;
+    }
+    .ads-section img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">📚 Get Textbooks Grade 1‑8</h1>
+
+  <!-- Language Selector -->
+  <div>
+    <label for="languageSelect" id="languageLabel">🌐 Language:</label>
+    <select id="languageSelect">
+      <option value="en">English</option>
+      <option value="am">Amharic</option>
+      <option value="om">Afaan Oromoo</option>
+    </select>
+  </div>
+
+  <button id="showGradesBtn">Click here to Get Textbooks From Grade 1‑8</button>
+
+  <div id="gradeSelector" style="display:none; margin-top:20px;">
+    <select id="gradeSelect">
+      <option value="">-- Select Your Grade --</option>
+      <option value="grade1">Grade 1</option>
+      <option value="grade2">Grade 2</option>
+      <option value="grade3">Grade 3</option>
+      <option value="grade4">Grade 4</option>
+      <option value="grade5">Grade 5</option>
+      <option value="grade6">Grade 6</option>
+      <option value="grade7">Grade 7</option>
+      <option value="grade8">Grade 8</option>
+    </select>
+  </div>
+
+  <div id="subjects" class="subject-links"></div>
+
+  <div class="ads-section">
+    <h2 id="adsTitle">Sponsored Ads</h2>
+    <a href="https://feastables.com" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Feastables_Logo.png" alt="MrBeast Chocolate">
+    </a>
+    <a href="https://www.alibaba.com" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Alibaba_Group_logo.svg" alt="Alibaba">
+    </a>
+    <a href="https://chat.openai.com" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT">
+    </a>
+    <a href="https://www.walmart.com" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Walmart_logo.svg" alt="Walmart">
+    </a>
+  </div>
+
+  <script>
+    const langTexts = {
+      en: {
+        title: "📚 Get Textbooks Grade 1‑8",
+        clickButton: "Click here to Get Textbooks From Grade 1‑8",
+        language: "🌐 Language:",
+        selectGrade: "-- Select Your Grade --",
+        ads: "Sponsored Ads",
+        coming: "Textbooks for this grade are coming soon."
+      },
+      am: {
+        title: "📚 የትምህርት መፅሀፍት ክፍል 1‑8",
+        clickButton: "የትምህርት መፅሀፍት ለማግኘት ይጫኑ",
+        language: "🌐 ቋንቋ:",
+        selectGrade: "-- ክፍል ይምረጡ --",
+        ads: "የተደገፉ ማስታወቂያዎች",
+        coming: "የዚህ ክፍል መፅሀፍት በቅርቡ ይመጣሉ።"
+      },
+      om: {
+        title: "📚 Kitaabota Barnoota Kutaa 1‑8",
+        clickButton: "Kitaabota Barnoota Argachuuf As Tuqi",
+        language: "🌐 Afaan:",
+        selectGrade: "-- Kutaa Kee Filadhu --",
+        ads: "Beekumsa Deeggaraa",
+        coming: "Kitaabni kutaa kanaa ammaaf hin jiruu."
+      }
+    };
+
+    const textbooks = {
+      grade1: {
+        English: 'https://fetena.net/books_asset/books_32/collection/grade%201-english_fetena_net_890a.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_32/collection/grade%201-amharic_fetena_net_890a.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_32/collection/grade%201-mathematics_fetena_net_890a.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_32/collection/grade%201-environmental-science_fetena_net_890a.pdf'
+      },
+      grade2: {
+        English: 'https://fetena.net/books_asset/books_33/collection/grade%202-english_fetena_net_584a.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_33/collection/grade%202-amharic_fetena_net_584a.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_33/collection/grade%202-mathematics_fetena_net_584a.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_33/collection/grade%202-environmental-science_fetena_net_584a.pdf'
+      },
+      grade3: {
+        English: 'https://fetena.net/books_asset/books_34/collection/grade%203-english_fetena_net_eb40.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_34/collection/grade%203-amharic_fetena_net_eb40.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_34/collection/grade%203-mathematics_fetena_net_eb40.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_34/collection/grade%203-environmental-science_fetena_net_eb40.pdf'
+      },
+      grade4: {
+        English: 'https://fetena.net/books_asset/books_35/collection/grade%204-english_fetena_net_2d36.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_35/collection/grade%204-amharic_fetena_net_2d36.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_35/collection/grade%204-mathematics_fetena_net_2d36.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_35/collection/grade%204-environmental-science_fetena_net_2d36.pdf'
+      },
+      grade5: {
+        English: 'https://fetena.net/books_asset/books_36/collection/grade%205-english_fetena_net_eef5.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_36/collection/grade%205-amharic_fetena_net_eef5.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_36/collection/grade%205-mathematics_fetena_net_eef5.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_36/collection/grade%205-environmental-science_fetena_net_eef5.pdf'
+      },
+      grade6: {
+        English: 'https://fetena.net/books_asset/books_31/collection/grade%206-english_fetena_net_d4b3.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_31/collection/grade%206-amharic_fetena_net_a9f0.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_31/collection/grade%206-mathematics_fetena_net_9cbd.pdf',
+        'Environmental Science': 'https://fetena.net/books_asset/books_31/collection/grade%206-environmental%20science_fetena_net_c906.pdf'
+      },
+      grade7: {
+        English: 'https://fetena.net/books_asset/books_25/collection/grade%207-english_fetena_net_0daa.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_25/collection/grade%207-amharic_fetena_net_0daa.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_25/collection/grade%207-mathematics_fetena_net_0daa.pdf',
+        'General Science': 'https://fetena.net/books_asset/books_25/collection/grade%207-general%20science_fetena_net_ff42.pdf'
+      },
+      grade8: {
+        English: 'https://fetena.net/books_asset/books_24/collection/grade%208-english_fetena_net_9e40.pdf',
+        Amharic: 'https://fetena.net/books_asset/books_24/collection/grade%208-amharic_fetena_net_9e40.pdf',
+        Mathematics: 'https://fetena.net/books_asset/books_24/collection/grade%208-mathematics_fetena_net_8bd2.pdf',
+        'General Science': 'https://fetena.net/books_asset/books_24/collection/grade%208-general%20science_fetena_net_724c.pdf'
+      }
+    };
+
+    const title = document.getElementById('title');
+    const showGradesBtn = document.getElementById('showGradesBtn');
+    const gradeSelector = document.getElementById('gradeSelector');
+    const gradeSelect = document.getElementById('gradeSelect');
+    const subjectsDiv = document.getElementById('subjects');
+    const languageSelect = document.getElementById('languageSelect');
+    const languageLabel = document.getElementById('languageLabel');
+    const adsTitle = document.getElementById('adsTitle');
+
+    // Language switch
+    languageSelect.addEventListener('change', () => {
+      const lang = langTexts[languageSelect.value];
+      title.textContent = lang.title;
+      showGradesBtn.textContent = lang.clickButton;
+      languageLabel.textContent = lang.language;
+      gradeSelect.options[0].textContent = lang.selectGrade;
+      adsTitle.textContent = lang.ads;
+    });
+
+    showGradesBtn.addEventListener('click', () => {
+      gradeSelector.style.display = 'block';
+      showGradesBtn.style.display = 'none';
+    });
+
+    gradeSelect.addEventListener('change', () => {
+      const grade = gradeSelect.value;
+      const lang = langTexts[languageSelect.value];
+      subjectsDiv.innerHTML = '';
+      if (grade && textbooks[grade]) {
+        Object.entries(textbooks[grade]).forEach(([subject, link]) => {
+          const a = document.createElement('a');
+          a.href = link;
+          a.target = '_blank';
+          a.textContent = subject;
+          subjectsDiv.appendChild(a);
+        });
+      } else if (grade) {
+        const msg = document.createElement('p');
+        msg.textContent = lang.coming;
+        subjectsDiv.appendChild(msg);
+      }
+    });
+  </script>
+</body>
+</html>
